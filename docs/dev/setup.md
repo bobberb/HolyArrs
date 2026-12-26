@@ -15,6 +15,16 @@ Build HolyArrs from source and open it in your browser on port `6262`.
 
 You need no C compiler. Builds use `CGO_ENABLED=0`.
 
+## Build with Nix on Linux
+
+With flakes enabled on x86_64 or aarch64, run these commands from the repo root:
+
+- `nix build` builds the web app and embeds it in `result/bin/holyarrs`. It includes local edits to tracked files. Add new files to Git before building.
+- `nix flake check` builds the package, runs focused config tests and checks that the program accepts a valid config file and rejects an unsupported version. No running server is needed.
+- `nix develop` opens a shell with Go, Node.js, npm and make for the steps below.
+
+The Nix build leaves updates to Nix. When dependencies change, update `npmDepsHash` or `vendorHash` in `flake.nix` by setting the affected hash to `pkgs.lib.fakeHash`, running `nix build` and copying the reported hash.
+
 ## Build and run
 
 1. Install the web app packages:
